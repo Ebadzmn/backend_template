@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import { env } from '../config';
+import { logger, errorLogger } from '../shared/logger';
 
 export const connectDB = async () => {
   try {
@@ -8,9 +9,9 @@ export const connectDB = async () => {
     }
     
     await mongoose.connect(env.databaseUrl);
-    console.log('Successfully connected to MongoDB');
+    logger.info('Successfully connected to MongoDB Database');
   } catch (error) {
-    console.error('Failed to connect to MongoDB', error);
+    errorLogger.error('Failed to connect to MongoDB', error);
     process.exit(1);
   }
 };
